@@ -478,7 +478,7 @@ function isProseOnlyExample(example) {
  * "### When to use" / "### Do") so the level isn't stated twice.
  * `showChecklistExample` is turned off in the same spirit by Best
  * practices, to drop only the prose-only "how to satisfy this" kind.
- * `showCheckedBy` drops the "Checked by: manual/automated" line the same
+ * `showCheckedBy` drops the "Checked by: manual/programmatic" line the same
  * callers turn off — internal verification-process metadata, not doc prose.
  */
 export function renderGuidelineItem(item, lines, ctx, { showLevel = true, showChecklistExample = true, showCheckedBy = true, showAlternatives = true } = {}) {
@@ -544,6 +544,15 @@ function renderGuidelines(section, lines, ctx) {
   renderFreeform(section.freeform, lines, ctx);
 }
 
+/**
+ * An `examples` section (0.24.0): each item is a named example, rendered the
+ * way a guideline item's `example` is, so its description and `ref` survive.
+ */
+function renderExamples(section, lines, ctx) {
+  for (const item of section.items ?? []) renderExample20(item, lines, ctx.filePath);
+  renderFreeform(section.freeform, lines, ctx);
+}
+
 function renderSteps(section, lines, ctx) {
   const isOrdered = section.ordered !== false;
   // Rendered as a bold literal marker ("**1.**"), not markdown list syntax ("1. "). A real
@@ -584,6 +593,7 @@ const SECTION_TITLES = {
   definitions: 'Definitions',
   guidelines: 'Guidelines',
   steps: 'Steps',
+  examples: 'Examples',
   section: 'Notes',
 };
 
@@ -608,6 +618,7 @@ function renderSection20(section, lines, depth = 2, ctx = {}) {
     case 'definitions': renderDefinitions(section, lines, ctx); break;
     case 'guidelines': renderGuidelines(section, lines, ctx); break;
     case 'steps': renderSteps(section, lines, ctx); break;
+    case 'examples': renderExamples(section, lines, ctx); break;
     default: renderGenericSection(section, lines, ctx); break;
   }
   renderExtensions20(section.$extensions, lines, { forBuild: ctx.forBuild, omit: ctx.omit, omittedNames: ctx.omittedNames });

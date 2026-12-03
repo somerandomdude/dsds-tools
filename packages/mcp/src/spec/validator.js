@@ -142,7 +142,7 @@ const DOCUMENT_CHECKS = {
     for (const entity of entities) {
       eachGuidelineItem20(entity, (item, p) => {
         if ((item.level === 'must' || item.level === 'must-not') && !item.checkedBy && !inheritsCheckedBy(item)) {
-          emit(`${p}/checkedBy`, `guideline in "${entity.id}" is a hard requirement (level: ${item.level}) with no checkedBy, and no same-as target that declares one — declare 'automated', 'assisted', or 'manual' so a tool can tell whether this rule is verifiable at all.`);
+          emit(`${p}/checkedBy`, `guideline in "${entity.id}" is a hard requirement (level: ${item.level}) with no checkedBy, and no same-as target that declares one — declare who decides it (checkedBy: 'programmatic', 'discriminative', 'generative', 'assisted' or 'manual') so a tool can tell whether this rule is verifiable at all.`);
         }
       });
     }

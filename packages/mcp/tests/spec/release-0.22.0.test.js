@@ -35,25 +35,32 @@ describe('the bundled version', () => {
 });
 
 describe('DSDS-03 — a check names its kind in `role`, with no `rel`', () => {
-  const withChecks = (checks) => ({
+  // Since 0.24.0 the decider is named by `checkedBy`: `programmatic` (code) or
+  // `discriminative` (a trained model) needs a check that runs it.
+  const withChecks = (checkedBy, checks) => ({
     id: 'badge', kind: 'component', name: 'Badge', description: 'A small status label.',
     sections: [{ kind: 'guidelines', for: 'all', items: [{
-      level: 'must', statement: 'Give it an accessible name.', checkedBy: 'automated', checks,
+      level: 'must', statement: 'Give it an accessible name.', checkedBy, checks,
     }] }],
   });
 
-  it.each(['test', 'lint-rule', 'agent-test'])('accepts a check with role: %s', (role) => {
-    expect(validateDoc20(withChecks([{ href: 'https://example.com/check', role }])).errors).toEqual([]);
+  it.each([['programmatic', 'test'], ['programmatic', 'lint-rule'], ['discriminative', 'classifier']])(
+    'accepts checkedBy: %s with a check of role: %s', (checkedBy, role) => {
+      expect(validateDoc20(withChecks(checkedBy, [{ href: 'https://example.com/check', role }])).errors).toEqual([]);
+    },
+  );
+
+  it.each(['programmatic', 'discriminative'])('rejects checkedBy: %s with no check at all', (checkedBy) => {
+    expect(validateDoc20(withChecks(checkedBy, undefined)).errors.some((e) => e.startsWith('[DSDS-03]'))).toBe(true);
   });
 
-  it('rejects checkedBy: automated with no check at all', () => {
-    const doc = withChecks(undefined);
-    delete doc.sections[0].items[0].checks;
-    expect(validateDoc20(doc).errors.some((e) => e.startsWith('[DSDS-03]'))).toBe(true);
+  it('rejects checkedBy: automated, which 0.24.0 removed, as a schema error', () => {
+    const { errors } = validateDoc20(withChecks('automated', [{ href: 'https://example.com/check', role: 'test' }]));
+    expect(errors.some((e) => !/\[DSDS-\d+\]/.test(e))).toBe(true);
   });
 
   it('rejects a `rel` on a check, since `checks` already says what it holds', () => {
-    expect(validateDoc20(withChecks([{ href: 'https://example.com/check', rel: 'test' }])).errors.length).toBeGreaterThan(0);
+    expect(validateDoc20(withChecks('programmatic', [{ href: 'https://example.com/check', rel: 'test' }])).errors.length).toBeGreaterThan(0);
   });
 });
 

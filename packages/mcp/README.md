@@ -9,7 +9,7 @@ Three use cases:
 
 The DSDS spec is bundled at the version listed below. The server checks for updates on startup and surfaces a notice in tool responses when a newer version is available.
 
-**Bundled spec version:** 0.23.2
+**Bundled spec version:** 0.24.0
 
 Validation runs the spec's own reference validator, vendored with its schema in `src/spec/dsds-<version>/`, so `dsds_validate` reports exactly what `npx dsds-validate` would. Re-vendor a release with `npm run update-schema -- <path-to-spec-checkout>`.
 
@@ -719,7 +719,7 @@ before 0.5 carry no `entityKind`; only `dsds_get_chunk` recorded an identifier
 then, so those are shown as `chunk †` with the inference marked rather than
 asserted.
 
-The spec schema is bundled at `src/spec/dsds.bundled.schema.json`. Run `npm run update-schema` to pull the latest published version automatically. It fetches the schema from `https://designsystemdocspec.org/v{version}/dsds.bundled.schema.json` and updates `BUNDLED_VERSION` in `src/spec/version.js`. The MCP server loads the schema once at startup via `require()`, so restart the server after updating.
+The spec is vendored at `src/spec/dsds-<version>/` (its `schema/` plus the reference validator and resolver in `scripts/`). Re-vendor a release from a checkout of the spec repo with `npm run update-schema -- <path-to-spec-checkout>`. That copies the schema, scripts, skills and conformance fixtures, and sets `BUNDLED_VERSION` in `src/spec/version.js`. Remove the previous `src/spec/dsds-<old>/` and `tests/fixtures/conformance-<old>/` by hand, then run `npm test`. The server loads the vendored schema once at startup, so restart it after updating.
 
 ---
 
