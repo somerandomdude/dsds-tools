@@ -6,10 +6,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-02
+
 ### Changed
 - **Bundled DSDS 0.24.0.** `src/spec/dsds-0.24.0/` replaces `dsds-0.23.2/`, vendored with `npm run update-schema` from the 0.24.0 tag. The conformance suite moves to 0.24.0 (45 fixtures). The bundled skills are the 0.24.0 ones.
 - **`checkedBy: automated` is gone.** The advisory for a hard rule with no `checkedBy` now names the 0.24.0 values: `programmatic`, `discriminative`, `generative`, `assisted` or `manual`.
 - **`examples` sections render.** Each item shows its title, description and `ref`, as a guideline's `example` does. `dsds_spec_entity_schema` lists the `examples` section kind.
+- **Vendored copy is 0.24.0 only.** `src/spec/dsds-0.23.2/` and `tests/fixtures/conformance-0.23.2/` are removed. The conformance test runs the 0.24.0 suite; the 0.22.0 DSDS-03 tests and the 0.23.2 version test are updated to match.
+- **Release test for 0.24.0.** `tests/spec/release-0.24.0.test.js` checks the exact bundled version, `checkedBy` values, and `examples` rendering.
 
 ## [0.8.0] - 2026-11-25
 
