@@ -142,7 +142,7 @@ function typeOf(schema) {
  * @returns {Array<{kind: string, title: string, description: string}>}
  */
 export function describeSectionKinds() {
-  const files = ['guidelines', 'definitions', 'steps', 'section'];
+  const files = ['guidelines', 'definitions', 'steps', 'examples', 'section'];
   const out = [];
   for (const name of files) {
     const full = join(SCHEMA_DIR, `sections/${name}.schema.yaml`);

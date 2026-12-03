@@ -1,10 +1,19 @@
-// dsds-0.23.2/ is vendored verbatim from the 0.23.2 release of
+// dsds-0.24.0/ is vendored verbatim from the 0.24.0 release of
 // somerandomdude/design-system-documentation-schema: its schema/ directory,
 // and the reference validator and resolver from its scripts/. Exactly one
 // version is vendored at a time; schema-order.js derives its path from the
 // constant below and throws at load if the directory is missing.
 //
-// What 0.23.2 asks of a consumer, and where this server answers it:
+// What each release asks of a consumer, newest first, and where this server answers it:
+//
+//   0.24.0  breaking, small. `checkedBy: automated` is removed, in favour of values that name the
+//           decider: `programmatic`, `discriminative`, `generative`, `assisted`, `manual`. A
+//           `programmatic` or `discriminative` rule needs a check that runs it (DSDS-03), and a
+//           `generative`, `assisted` or `manual` rule needs a statement. The validator reports
+//           `automated` with a message naming its replacements. Also adds the `examples` section
+//           kind, a list of named examples with a title, a description, and a `ref` or
+//           `showcase`; render.js renders it as examples (renderExamples). Migration:
+//           scripts/tools/migrate-to-0.24.js.
 //
 //   0.23.2  additive. `refines` is no longer limited to `for: agent` rules: a
 //           rule for any audience can refine a broader one, and a consumer applies
@@ -59,7 +68,7 @@
 //           same-as pool (loader.js) already holds every entry loaded
 //           alongside `shared[]`. The bundled skills move to 0.21.2 with it.
 //
-export const BUNDLED_VERSION = '0.23.2';
+export const BUNDLED_VERSION = '0.24.0';
 export const SPEC_URL = 'https://designsystemdocspec.org';
 
 const GITHUB_TAGS_URL =

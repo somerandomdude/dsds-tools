@@ -10,8 +10,9 @@ import { resolveSharedItem20 } from '../../src/spec/render.js';
 // every audience, so the change is in the wording, not in the code path.
 
 describe('the bundled version', () => {
-  it('is 0.23.2', () => {
-    expect(BUNDLED_VERSION).toBe('0.23.2');
+  // release-0.24.0.test.js checks the exact bundled version.
+  it('is 0.23.2 or a later release', () => {
+    expect(BUNDLED_VERSION >= '0.23.2').toBe(true);
   });
 });
 

@@ -75,9 +75,9 @@ describe('describeEntryFields', () => {
 });
 
 describe('describeSectionKinds', () => {
-  it('lists the four section kinds with what each holds', () => {
+  it('lists the five section kinds with what each holds', () => {
     const kinds = describeSectionKinds();
-    expect(kinds.map(k => k.kind).sort()).toEqual(['definitions', 'guidelines', 'section', 'steps']);
+    expect(kinds.map(k => k.kind).sort()).toEqual(['definitions', 'examples', 'guidelines', 'section', 'steps']);
     for (const k of kinds) expect(k.description, k.kind).not.toBe('');
   });
 });
